@@ -1,0 +1,126 @@
+API Documentation
+
+1. What is an API?
+
+API stands for **Application Programming Interface**. It allows two software applications to communicate with each other. APIs define rules and protocols for building and interacting with software.
+
+Key Points:
+
+* APIs enable communication between client and server.
+* APIs help in sending/receiving data through a set of defined rules.
+* Common formats used are JSON and XML.
+
+---
+
+2. How Does an API Work?
+
+APIs work as a bridge between the **client** and the **server**.
+
+Basic API Flow:
+
+1. The **client** sends a request (data or action) to the server.
+2. The **server** receives the request, processes it, and performs the required actions.
+3. The **server** returns a **response** to the client.
+
+Types of API Requests:
+
+* **GET** – Fetch data from the server
+* **POST** – Send data to the server
+* **PUT** – Update existing data
+* **DELETE** – Delete data
+
+---
+
+3. Creating an API Using Node.js and Express
+
+Below is a step-by-step guide to create a simple API.
+
+Step 1: Initialize Project
+
+Run the following commands:
+```
+npm init -y
+npm install express mongoose dotenv
+```
+
+### Step 2: Create `server.js`
+
+```
+import express from 'express'
+import dotenv from 'dotenv'
+
+dotenv.config();
+
+const app = express();
+app.use(express.json());
+
+app.get('/', (req, res) => {
+    res.send('API is working!');
+});
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+```
+
+### Step 3: Connect MongoDB (`config/db.js`)
+
+```
+import mongoose from 'mongoose'
+
+const connectDB = async () => {
+    try {
+        await mongoose.connect(process.env.MONGO_URL);
+        console.log('MongoDB Connected');
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export default connectDB;
+```
+
+### Step 4: Create a User Model (`model/User.js`)
+
+```
+import mongoose from 'mongoose'
+
+const userSchema = new mongoose.Schema({
+    name: String,
+    email: String
+});
+
+export default mongoose.model('User', userSchema);
+```
+
+### Step 5: Create API Route
+
+```
+app.post('/users', async (req, res) => {
+    try {
+        const user = await User.create(req.body);
+        res.status(201).json(user);
+    } catch (error) {
+        res.status(500).json({ error: 'Something went wrong' });
+    }
+});
+```
+
+---
+
+## 4. API Testing Tools
+
+You can test your API using:
+
+* Postman
+* Thunder Client (VS Code extension)
+
+---
+
+## 5. Summary
+
+* API allows communication between systems.
+* Node.js + Express is widely used to create REST APIs.
+* MongoDB can be used to store data.
+* Different API methods allow CRUD operations.
+
+This document gives you a clear understanding of APIs and how to create one using Node.js.
